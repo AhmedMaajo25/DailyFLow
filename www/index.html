@@ -616,7 +616,7 @@ let trObs=null;
 function langStart(){document.documentElement.lang=LANG==='so'?'so':'en';if(trObs)trObs.disconnect();if(LANG!=='so')return;trNode(document.body);trObs=new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(trNode)});trObs.observe(document.body,{childList:true,subtree:true})}
 function setLang(l){LANG=l;try{localStorage.setItem('dailyflow:lang',l)}catch(e){}if(l==='en'){location.reload();return}langStart();render()}
 // ---------- Cloud: Supabase accounts + sync (offline-first)
-const SUPA={url:'',key:'',google:false};// Supabase project URL + anon/publishable key (public, safe with row-level security)
+const SUPA={url:'https://yritwzageimslmepvvgl.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlyaXR3emFnZWltc2xtZXB2dmdsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTE5NzAsImV4cCI6MjExMjIyNzk3MH0.EmF_M91aRPqSk9yXH0DdJVcMxqFDE2MCvwEjP1vX--0',google:true};// Supabase project URL + anon/publishable key (public, safe with row-level security)
 const WEB_URL='https://ahmedmaajo25.github.io/DailyFLow/';
 const CLOUD=!!(SUPA.url&&SUPA.key),AUK='dailyflow:auth',SYK='dailyflow:sync';
 let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem(AUK))}catch(e){}
