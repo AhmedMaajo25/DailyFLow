@@ -59,6 +59,7 @@ jobs:
 
   # Google Play bundle: no SMS reading, signed with the upload key.
   play:
+    needs: apk
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -82,9 +83,19 @@ jobs:
           DF_STORE_PASSWORD: ${{ secrets.DF_STORE_PASSWORD }}
           DF_KEY_PASSWORD: ${{ secrets.DF_KEY_PASSWORD }}
           DF_KEY_ALIAS: ${{ secrets.DF_KEY_ALIAS }}
-        run: cd android && chmod +x gradlew && ./gradlew bundleRelease --no-daemon && cp app/build/outputs/bundle/release/app-release.aab ../DailyFlow-play.aab
+        run: cd android && chmod +x gradlew && ./gradlew bundleRelease assembleRelease --no-daemon && cp app/build/outputs/bundle/release/app-release.aab ../DailyFlow-play.aab && cp app/build/outputs/apk/release/app-release.apk ../DailyFlow-store.apk
       - uses: actions/upload-artifact@v4
         if: env.HAS_KEY == 'true'
         with:
           name: DailyFlow-play-aab
           path: DailyFlow-play.aab
+      - if: env.HAS_KEY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: DailyFlow-store-apk
+          path: DailyFlow-store.apk
+      - if: env.HAS_KEY == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          files: DailyFlow-store.apk

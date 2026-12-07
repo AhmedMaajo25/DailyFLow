@@ -1,0 +1,28 @@
+{
+  "name": "DailyFlow",
+  "short_name": "DailyFlow",
+  "description": "Prayer times, habits, tasks, focus timer, journal, goals and money tracking in one app.",
+  "id": "/DailyFLow/",
+  "start_url": "./#dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "download/shots/1-dashboard.webp", "sizes": "540x960", "type": "image/webp", "form_factor": "narrow", "label": "Dashboard"},
+    {"src": "download/shots/2-habits.webp", "sizes": "540x960", "type": "image/webp", "form_factor": "narrow", "label": "Habits"},
+    {"src": "download/shots/3-prayer.webp", "sizes": "540x960", "type": "image/webp", "form_factor": "narrow", "label": "Prayer times"}
+  ],
+  "shortcuts": [
+    {"name": "Habits", "url": "./#habits", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Prayer times", "url": "./#prayer", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Focus timer", "url": "./#focus", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

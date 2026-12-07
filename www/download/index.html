@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DailyFlow: habits, prayer, focus and money in one app</title>
+<meta name="description" content="Free daily planner for Muslims: Salah times and reminders, habit tracker, to-do, focus timer, journal, goals, finance with mobile-money SMS import, health and streaks.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="../icons/icon-32.png">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DailyFlow">
+<meta property="og:title" content="DailyFlow: your day, in one app">
+<meta property="og:description" content="Salah times, habits, tasks, focus timer, journal, goals and money tracking. Free for Android, iPhone and web.">
+<meta property="og:url" content="https://ahmedmaajo25.github.io/DailyFLow/download/">
+<meta property="og:image" content="https://ahmedmaajo25.github.io/DailyFLow/download/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ahmedmaajo25.github.io/DailyFLow/download/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--card:#131316;--line:#24242a;--tx:#ececef;--mu:#8c8c96;--g1:#a87a1f;--g2:#e2b84f;--g3:#f9e3a1;--gold:linear-gradient(135deg,var(--g3),var(--g2) 45%,var(--g1))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:300 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:.02em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;font-size:13px}
+.lang button{background:none;border:0;color:var(--mu);padding:6px 12px;font:inherit;cursor:pointer}
+.lang button.on{background:#1c1c21;color:var(--g3)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 60px;position:relative}
+.hero:before{content:"";position:absolute;inset:-120px -200px auto auto;width:520px;height:520px;background:radial-gradient(closest-side,rgba(226,184,79,.18),transparent);pointer-events:none;z-index:-1}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--g2);border:1px solid rgba(226,184,79,.35);border-radius:99px;padding:5px 12px;margin-bottom:18px}
+h1{font-weight:200;font-size:clamp(36px,6vw,60px);line-height:1.08;letter-spacing:-.02em}
+h1 b{font-weight:400;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mu);font-size:18px;margin:18px 0 28px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:14px;padding:14px 22px;font-weight:500;font-size:16px;border:1px solid var(--line);background:#16161a;cursor:pointer;color:var(--tx);font-family:inherit;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#1a1405;border:0;box-shadow:0 8px 30px rgba(226,184,79,.28)}
+.btn svg{width:20px;height:20px}
+.meta{font-size:13px;color:var(--mu);margin-top:14px}
+.phone{justify-self:center;width:min(300px,80vw);aspect-ratio:9/16;border-radius:34px;padding:9px;background:linear-gradient(160deg,#2a2a30,#101013);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px #2c2c33,0 0 60px rgba(226,184,79,.12)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-weight:200;font-size:clamp(26px,4vw,38px);letter-spacing:-.01em;margin-bottom:8px}
+.sub{color:var(--mu);margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.f i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:rgba(226,184,79,.1);color:var(--g2);font-style:normal;margin-bottom:12px}
+.f i svg{width:20px;height:20px}
+.f h3{font-weight:500;font-size:16px;margin-bottom:4px}
+.f p{color:var(--mu);font-size:14px}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.shots img{flex:0 0 auto;width:210px;aspect-ratio:9/16;border-radius:20px;border:1px solid var(--line);scroll-snap-align:start;object-fit:cover}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--mu);border-radius:99px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{color:var(--g3);border-color:rgba(226,184,79,.5)}
+.steps{counter-reset:s;list-style:none;display:grid;gap:12px;max-width:680px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 62px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1405;font-weight:600;font-size:14px}
+.steps b{font-weight:500}
+.note{color:var(--mu);font-size:14px;margin-top:16px;max-width:680px}
+.pane{display:none}.pane.on{display:block}
+.share{display:flex;gap:10px;flex-wrap:wrap}
+footer{padding:36px 0 60px;color:var(--mu);font-size:14px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--g2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1c1c21;border:1px solid var(--line);padding:10px 18px;border-radius:12px;transition:transform .25s;font-size:14px}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;text-align:center;padding-top:20px}.lead{margin-left:auto;margin-right:auto}.cta{justify-content:center}.phone{order:-1;width:min(230px,62vw)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="../icons/icon-192.png" alt="">DailyFlow</a>
+  <div class="lang"><button data-l="en" class="on">EN</button><button data-l="so">SO</button></div>
+</nav>
+
+<header class="hero">
+  <div>
+    <span class="kicker" data-t="kick">Free · No ads</span>
+    <h1 data-t="h1">Your whole day, <b>in one calm app</b></h1>
+    <p class="lead" data-t="lead">Salah times and reminders, habits, tasks, focus timer, journal, goals and money tracking, in a beautiful black and gold design.</p>
+    <div class="cta">
+      <a class="btn gold" id="apk" href="https://github.com/AhmedMaajo25/DailyFLow/releases/latest/download/DailyFlow.apk">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.4.4 0 00-.7-.4l-1.87 3.23a11.4 11.4 0 00-9.74 0L5.26 5.9a.4.4 0 00-.7.4L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+        <span data-t="dl">Download for Android</span></a>
+      <button class="btn" id="install" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg><span data-t="inst">Install web app</span></button>
+      <a class="btn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span data-t="open">Open in browser</span></a>
+    </div>
+    <p class="meta" id="ver" data-t="meta">Android 8.0+ · iPhone and computer: use the web app</p>
+  </div>
+  <div class="phone"><img src="shots/1-dashboard.webp" alt="DailyFlow dashboard" width="540" height="960"></div>
+</header>
+
+<section>
+  <h2 data-t="fh">Everything for a productive, faithful day</h2>
+  <p class="sub" data-t="fs">Twelve tools that work together, online or offline.</p>
+  <div class="grid" id="feat"></div>
+</section>
+
+<section>
+  <h2 data-t="sh">A look inside</h2>
+  <p class="sub" data-t="ss">Swipe to see more.</p>
+  <div class="shots">
+    <img loading="lazy" src="shots/1-dashboard.webp" alt="Dashboard"><img loading="lazy" src="shots/2-habits.webp" alt="Habits">
+    <img loading="lazy" src="shots/3-prayer.webp" alt="Prayer times"><img loading="lazy" src="shots/4-finance.webp" alt="Finance">
+    <img loading="lazy" src="shots/5-health.webp" alt="Health"><img loading="lazy" src="shots/6-rewards.webp" alt="Rewards">
+  </div>
+</section>
+
+<section id="how">
+  <h2 data-t="hh">How to install</h2>
+  <p class="sub" data-t="hs">Takes less than a minute.</p>
+  <div class="tabs"><button data-p="and" class="on">Android</button><button data-p="ios">iPhone</button><button data-p="pc" data-t="pc">Computer</button></div>
+  <div class="pane on" id="p-and">
+    <ol class="steps">
+      <li data-t="a1">Tap <b>Download for Android</b> above and open the file <b>DailyFlow.apk</b> when it finishes.</li>
+      <li data-t="a2">If your phone asks, tap <b>Settings</b> and turn on <b>Allow from this source</b> for your browser, then go back.</li>
+      <li data-t="a3">Tap <b>Install</b>. If Play Protect shows a warning, tap <b>More details</b> then <b>Install anyway</b>. This appears for every app that is not from the Play Store.</li>
+      <li data-t="a4">Open DailyFlow, pick your language and city, and you are ready.</li>
+    </ol>
+    <p class="note" data-t="an">Updating later? Download again and install over the top. Your data stays. Sign in to keep a backup in the cloud.</p>
+  </div>
+  <div class="pane" id="p-ios">
+    <ol class="steps">
+      <li data-t="i1">Open <b>ahmedmaajo25.github.io/DailyFLow</b> in <b>Safari</b>.</li>
+      <li data-t="i2">Tap the <b>Share</b> button (the square with an arrow).</li>
+      <li data-t="i3">Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      <li data-t="i4">Open DailyFlow from your home screen. It works offline like an app.</li>
+    </ol>
+  </div>
+  <div class="pane" id="p-pc">
+    <ol class="steps">
+      <li data-t="c1">Open <b>ahmedmaajo25.github.io/DailyFLow</b> in Chrome or Edge.</li>
+      <li data-t="c2">Click the <b>Install</b> icon at the right end of the address bar, or the <b>Install web app</b> button on this page.</li>
+      <li data-t="c3">DailyFlow opens in its own window and works offline.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2 data-t="shh">Share with friends</h2>
+  <p class="sub" data-t="shs">Send DailyFlow to family and friends. It is free.</p>
+  <div class="share">
+    <a class="btn gold" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+    <button class="btn" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span data-t="copy">Copy link</span></button>
+    <button class="btn" id="nshare" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span data-t="more">More</span></button>
+  </div>
+</section>
+
+<footer>
+  <span>© <span id="yr"></span> DailyFlow · Ahmed Khalif Ibrahim</span>
+  <span><a href="../privacy.html" data-t="priv">Privacy policy &amp; contact</a></span>
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const URL_='https://ahmedmaajo25.github.io/DailyFLow/download/';
+const F=[
+ ['M12 3a9 9 0 100 18 9 9 0 000-18zm0 4v5l3 2','Prayer times & reminders','Accurate Salah times for your city, adhan reminders with an ayah or hadith.','Waqtiyada salaadda','Waqtiga saxda ah ee magaaladaada, xusuusin leh aayad ama xadiis.'],
+ ['M5 12l4 4L19 6','Habit tracker','Five daily prayers, Qur\'an, reading, exercise, early sleep and your own habits.','Raadraaca caadooyinka','Shanta salaadood, Qur\'aan, akhris, jimicsi, hurdo goor hore iyo kuwaaga.'],
+ ['M4 6h16M4 12h10M4 18h7','Tasks & schedule','Plan your day with a to-do list and a time-blocked schedule.','Hawlaha & jadwalka','Maalintaada ku qorshee liis hawleed iyo jadwal saacadeed.'],
+ ['M12 7v5l3 2M12 3a9 9 0 110 18 9 9 0 010-18','Focus timer','25/5 focus sessions that count toward your progress.','Saacadda diiradda','Fadhiyo 25/5 ah oo lagu xisaabiyo horumarkaaga.'],
+ ['M4 19V5m0 14h16M8 15l3-4 3 2 5-6','Money tracker','Import mobile-money SMS (EVC Plus, Zaad, M-Pesa), budgets and alerts.','Raadraaca lacagta','Soo geli fariimaha lacagta (EVC Plus, Zaad, M-Pesa), miisaaniyad iyo digniino.'],
+ ['M12 21s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.6-7 10-7 10z','Health','Mood, water, sleep and steps, with Health Connect on Android.','Caafimaad','Niyadda, biyaha, hurdada iyo tallaabooyinka, iyo Health Connect.'],
+ ['M6 4h12v16l-6-4-6 4z','Journal & goals','Daily prompts, 1/3/6-month goals and a weekly review.','Xusuus-qor & yoolal','Su\'aalo maalinle ah, yoolal 1/3/6 bilood iyo dib-u-eegis toddobaadle.'],
+ ['M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z','Streaks & rewards','XP, levels, badges and a shareable Year in Review.','Xariiqyo & abaalmarin','XP, heerar, billado iyo Sannadkaaga oo la wadaagi karo.'],
+ ['M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z','Private & secure','PIN or fingerprint lock. Your data stays yours, synced only when you sign in.','Gaar & ammaan','Quful PIN ama faraha. Xogtaadu adiga ayay kuu gaar tahay.'],
+];
+const T={so:{kick:'Bilaash · Xayeysiis ma leh',h1:'Maalintaada oo dhan, <b>hal app oo deggan</b>',lead:'Waqtiyada salaadda iyo xusuusin, caadooyin, hawlo, saacadda diiradda, xusuus-qor, yoolal iyo lacag, naqshad madow iyo dahab ah.',dl:'Kala soo deg Android',inst:'Ku rakib app-ka web',open:'Ka fur browser-ka',meta:'Android 8.0+ · iPhone iyo kombiyuutar: isticmaal app-ka web',fh:'Wax kasta oo maalin barakeysan u baahan tahay',fs:'Qalab badan oo wada shaqeeya, internet ama la\'aan.',sh:'Bal eeg gudaha',ss:'Dhinac u jiid si aad wax badan u aragto.',hh:'Sida loo rakibo',hs:'Wax ka yar hal daqiiqo ayay qaadataa.',pc:'Kombiyuutar',
+a1:'Riix <b>Kala soo deg Android</b> kor, kadib fur faylka <b>DailyFlow.apk</b> marka uu dhammaado.',a2:'Haddii taleefanku ku weydiiyo, riix <b>Settings</b> oo shid <b>Allow from this source</b> browser-kaaga, kadib dib u noqo.',a3:'Riix <b>Install</b>. Haddii Play Protect digniin soo bandhigo, riix <b>More details</b> kadib <b>Install anyway</b>. Tani waxay u muuqataa app kasta oo aan ka imaan Play Store.',a4:'Fur DailyFlow, dooro luqadda iyo magaaladaada, waa diyaar.',an:'Update ma rabtaa? Mar kale soo deg oo dul rakib. Xogtaadu way joogaysaa. Gal akoon si cloud-ka loogu kaydiyo.',
+i1:'Ku fur <b>ahmedmaajo25.github.io/DailyFLow</b> <b>Safari</b>.',i2:'Riix badhanka <b>Share</b> (afar-geesood fallaar leh).',i3:'Dooro <b>Add to Home Screen</b>, kadib <b>Add</b>.',i4:'DailyFlow ka fur home screen-ka. Internet la\'aan ayuu u shaqeeyaa sida app.',
+c1:'Ku fur <b>ahmedmaajo25.github.io/DailyFLow</b> Chrome ama Edge.',c2:'Riix calaamadda <b>Install</b> ee dhinaca midig ee address bar-ka, ama badhanka <b>Ku rakib app-ka web</b> ee boggan.',c3:'DailyFlow wuxuu ku furmayaa daaqad u gaar ah, internet la\'aanna wuu shaqeeyaa.',
+shh:'La wadaag asxaabta',shs:'U dir DailyFlow qoyskaaga iyo asxaabtaada. Waa bilaash.',copy:'Koobi link-ga',more:'Kale',priv:'Khaasiyadda & la xiriir'}};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+let L=localStorage.getItem('dailyflow:lang')==='so'?'so':'en';
+function feat(){document.getElementById('feat').innerHTML=F.map(f=>`<div class="f"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${f[0]}"/></svg></i><h3>${L==='so'?f[3]:f[1]}</h3><p>${L==='so'?f[4]:f[2]}</p></div>`).join('')}
+function msg(){return L==='so'?'DailyFlow: salaadda, caadooyinka, hawlaha iyo lacagta hal app. Bilaash! ':'DailyFlow: prayer times, habits, tasks and money in one free app. '}
+function setL(l){L=l;document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>{const v=l==='so'?T.so[e.dataset.t]:EN[e.dataset.t];if(v!=null)e.innerHTML=v});document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));feat();document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(msg()+URL_);try{localStorage.setItem('dailyflow:lang',l)}catch(e){}ver()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p))});
+const ua=navigator.userAgent;if(/iPhone|iPad|iPod/.test(ua))document.querySelector('[data-p=ios]').click();else if(!/Android/.test(ua)&&matchMedia('(min-width:900px)').matches)document.querySelector('[data-p=pc]').click();
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2000)}
+document.getElementById('copy').onclick=()=>navigator.clipboard.writeText(URL_).then(()=>toast(L==='so'?'Link-ga waa la koobiyeeyey':'Link copied'));
+if(navigator.share){const n=document.getElementById('nshare');n.hidden=false;n.onclick=()=>navigator.share({title:'DailyFlow',text:msg(),url:URL_}).catch(()=>{})}
+document.getElementById('yr').textContent=new Date().getFullYear();
+let REL=null;function ver(){if(!REL)return;const mb=(REL.size/1048576).toFixed(1);document.getElementById('ver').textContent=(L==='so'?'Nooca ':'Version ')+REL.tag.replace('build-','1.')+' · '+mb+' MB · Android 8.0+'}
+fetch('https://api.github.com/repos/AhmedMaajo25/DailyFLow/releases/latest').then(r=>r.ok?r.json():null).then(j=>{const a=j&&j.assets&&j.assets.find(x=>x.name==='DailyFlow.apk');if(a){REL={tag:j.tag_name,size:a.size};ver()}}).catch(()=>{});
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('install').hidden=false});
+document.getElementById('install').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;document.getElementById('install').hidden=true};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
+setL(L);
+</script>
+</body>
+</html>
