@@ -1,5 +1,5 @@
 // DailyFlow service worker: app shell offline, fresh when online.
-const V = 'dailyflow-v1';
+const V = 'dailyflow-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './privacy.html', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 self.addEventListener('install', e => {
