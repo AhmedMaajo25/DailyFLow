@@ -1,0 +1,28 @@
+# DailyFlow (Android)
+
+DailyFlow is a daily planner: schedule, habits, Salah times with ayah and hadith notifications, to-do list, progress graphs, focus timer, journal, goals, reading, finance with SMS reading, reminders, streaks and weekly review.
+
+The whole app is `www/index.html`. It runs as a web page and, inside this Android shell, gets two extra powers:
+
+- **Prayer notifications**: `@capacitor/local-notifications` schedules the five daily prayers for the next 7 days, each with an ayah or hadith. They refresh every time the app opens.
+- **SMS reading**: `native/SmsReaderPlugin.java` reads the SMS inbox on the phone so mobile-money messages (EVC Plus, Zaad, Sahal, eDahab, M-Pesa, banks) become income and expenses. Messages never leave the phone.
+
+## Build
+
+Pushing to `main` runs `.github/workflows/build-apk.yml`, which builds `DailyFlow.apk` and attaches it to a GitHub release.
+
+Local build (needs Node 24, JDK 21, Android SDK):
+
+```
+npm install
+npm run android:add
+npm run android:build
+```
+
+The APK is at `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+## Install on the phone
+
+Download `DailyFlow.apk` from the latest release, open it, and allow "Install unknown apps" when Android asks. On first open, allow notifications and SMS access.
+
+Note: apps that read SMS are not allowed on Google Play unless they are the default SMS app, so this APK is for installing directly.
