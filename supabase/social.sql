@@ -1,4 +1,5 @@
 -- DailyFlow: feedback, friends and challenges. Safe to run more than once.
+-- After this file, run grants.sql, harden.sql and perf.sql (they replace the helper functions and tune the policies).
 
 -- ---------- Feedback (anyone can send, only the project owner reads it in the dashboard) ----------
 create table if not exists public.feedback (

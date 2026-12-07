@@ -1333,7 +1333,7 @@ const F={
  search:d=>{doSearch(d.q);return 1},
  quick:d=>{S.tasks.unshift({id:uid(),text:d.text.trim(),important:!!d.imp,done:false,date:today()});closeSheet();toast('Task added.')}
 };
-document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();const d=Object.fromEntries(new FormData(f));const fn=F[f.dataset.form];if(fn){if(fn(d,f))return;save();pendingFocus=f.dataset.again||null;render()}});
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();const d=Object.fromEntries(new FormData(f));const fn=F[f.dataset.form];if(fn){if(fn(d,f)===1)return;save();pendingFocus=f.dataset.again||null;render()}});
 const A={
  go:b=>{go(b.dataset.r,b.dataset.f);return 1},
  habit:b=>{const h=S.habits.find(x=>x.id===b.dataset.id),k=b.dataset.k,was=hDone(h,k);(S.habitLog[k]=S.habitLog[k]||{})[h.id]=was?0:h.target;if(!was)logA('habit','Completed habit',h.name,['Habit',streak(h)+' days'])},
