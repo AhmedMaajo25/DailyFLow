@@ -93,10 +93,13 @@ footer a{color:var(--g2)}
       <a class="btn gold" id="apk" href="https://github.com/AhmedMaajo25/DailyFLow/releases/latest/download/DailyFlow.apk">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.4.4 0 00-.7-.4l-1.87 3.23a11.4 11.4 0 00-9.74 0L5.26 5.9a.4.4 0 00-.7.4L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
         <span data-t="dl">Download for Android</span></a>
+      <a class="btn" id="win" href="https://github.com/AhmedMaajo25/DailyFLow/releases/latest/download/DailyFlow-Setup.exe">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3zm8.5-1.2L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></svg>
+        <span data-t="dlw">Download for Windows</span></a>
       <button class="btn" id="install" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg><span data-t="inst">Install web app</span></button>
       <a class="btn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span data-t="open">Open in browser</span></a>
     </div>
-    <p class="meta" id="ver" data-t="meta">Android 8.0+ · iPhone and computer: use the web app</p>
+    <p class="meta" id="ver" data-t="meta">Android 8.0+ · Windows 10/11 · Mac and Linux below · iPhone: use the web app</p>
   </div>
   <div class="phone"><img src="shots/1-dashboard.webp" alt="DailyFlow dashboard" width="540" height="960"></div>
 </header>
@@ -140,10 +143,12 @@ footer a{color:var(--g2)}
   </div>
   <div class="pane" id="p-pc">
     <ol class="steps">
-      <li data-t="c1">Open <b>ahmedmaajo25.github.io/DailyFLow</b> in Chrome or Edge.</li>
-      <li data-t="c2">Click the <b>Install</b> icon at the right end of the address bar, or the <b>Install web app</b> button on this page.</li>
-      <li data-t="c3">DailyFlow opens in its own window and works offline.</li>
+      <li data-t="w1">Click <b>Download for Windows</b> above and open <b>DailyFlow-Setup.exe</b> when it finishes.</li>
+      <li data-t="w2">If Windows shows <b>Windows protected your PC</b>, click <b>More info</b> then <b>Run anyway</b>. This appears because DailyFlow is new and not yet signed with a paid certificate.</li>
+      <li data-t="w3">Choose where to install and click <b>Install</b>. DailyFlow appears on your desktop and in the Start menu.</li>
+      <li data-t="w4">Sign in with the same account as on your phone and your data syncs. Prayer and reminder alerts arrive while DailyFlow runs in the tray.</li>
     </ol>
+    <p class="note"><span data-t="mac">Mac:</span> <a href="https://github.com/AhmedMaajo25/DailyFLow/releases/latest/download/DailyFlow-mac-arm64.dmg">Apple chip (M1-M4)</a> · <a href="https://github.com/AhmedMaajo25/DailyFLow/releases/latest/download/DailyFlow-mac-x64.dmg">Intel</a>. <span data-t="mac2">The first time, right-click the app and choose Open.</span><br><span data-t="lin">Linux:</span> <a href="https://github.com/AhmedMaajo25/DailyFLow/releases/latest/download/DailyFlow-linux.AppImage">AppImage</a>. <span data-t="web">Or open ahmedmaajo25.github.io/DailyFLow in Chrome or Edge and click Install.</span></p>
   </div>
 </section>
 
@@ -177,10 +182,10 @@ const F=[
  ['M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z','Streaks & rewards','XP, levels, badges and a shareable Year in Review.','Xariiqyo & abaalmarin','XP, heerar, billado iyo Sannadkaaga oo la wadaagi karo.'],
  ['M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z','Private & secure','PIN or fingerprint lock. Your data stays yours, synced only when you sign in.','Gaar & ammaan','Quful PIN ama faraha. Xogtaadu adiga ayay kuu gaar tahay.'],
 ];
-const T={so:{kick:'Bilaash · Xayeysiis ma leh',h1:'Maalintaada oo dhan, <b>hal app oo deggan</b>',lead:'Waqtiyada salaadda iyo xusuusin, caadooyin, hawlo, saacadda diiradda, xusuus-qor, yoolal iyo lacag, naqshad madow iyo dahab ah.',dl:'Kala soo deg Android',inst:'Ku rakib app-ka web',open:'Ka fur browser-ka',meta:'Android 8.0+ · iPhone iyo kombiyuutar: isticmaal app-ka web',fh:'Wax kasta oo maalin barakeysan u baahan tahay',fs:'Qalab badan oo wada shaqeeya, internet ama la\'aan.',sh:'Bal eeg gudaha',ss:'Dhinac u jiid si aad wax badan u aragto.',hh:'Sida loo rakibo',hs:'Wax ka yar hal daqiiqo ayay qaadataa.',pc:'Kombiyuutar',
+const T={so:{kick:'Bilaash · Xayeysiis ma leh',h1:'Maalintaada oo dhan, <b>hal app oo deggan</b>',lead:'Waqtiyada salaadda iyo xusuusin, caadooyin, hawlo, saacadda diiradda, xusuus-qor, yoolal iyo lacag, naqshad madow iyo dahab ah.',dl:'Kala soo deg Android',inst:'Ku rakib app-ka web',open:'Ka fur browser-ka',meta:'Android 8.0+ · Windows 10/11 · Mac iyo Linux hoos · iPhone: isticmaal app-ka web',fh:'Wax kasta oo maalin barakeysan u baahan tahay',fs:'Qalab badan oo wada shaqeeya, internet ama la\'aan.',sh:'Bal eeg gudaha',ss:'Dhinac u jiid si aad wax badan u aragto.',hh:'Sida loo rakibo',hs:'Wax ka yar hal daqiiqo ayay qaadataa.',pc:'Kombiyuutar',
 a1:'Riix <b>Kala soo deg Android</b> kor, kadib fur faylka <b>DailyFlow.apk</b> marka uu dhammaado.',a2:'Haddii taleefanku ku weydiiyo, riix <b>Settings</b> oo shid <b>Allow from this source</b> browser-kaaga, kadib dib u noqo.',a3:'Riix <b>Install</b>. Haddii Play Protect digniin soo bandhigo, riix <b>More details</b> kadib <b>Install anyway</b>. Tani waxay u muuqataa app kasta oo aan ka imaan Play Store.',a4:'Fur DailyFlow, dooro luqadda iyo magaaladaada, waa diyaar.',an:'Update ma rabtaa? Mar kale soo deg oo dul rakib. Xogtaadu way joogaysaa. Gal akoon si cloud-ka loogu kaydiyo.',
 i1:'Ku fur <b>ahmedmaajo25.github.io/DailyFLow</b> <b>Safari</b>.',i2:'Riix badhanka <b>Share</b> (afar-geesood fallaar leh).',i3:'Dooro <b>Add to Home Screen</b>, kadib <b>Add</b>.',i4:'DailyFlow ka fur home screen-ka. Internet la\'aan ayuu u shaqeeyaa sida app.',
-c1:'Ku fur <b>ahmedmaajo25.github.io/DailyFLow</b> Chrome ama Edge.',c2:'Riix calaamadda <b>Install</b> ee dhinaca midig ee address bar-ka, ama badhanka <b>Ku rakib app-ka web</b> ee boggan.',c3:'DailyFlow wuxuu ku furmayaa daaqad u gaar ah, internet la\'aanna wuu shaqeeyaa.',
+dlw:'Kala soo deg Windows',w1:'Riix <b>Kala soo deg Windows</b> kor, kadib fur <b>DailyFlow-Setup.exe</b> marka uu dhammaado.',w2:'Haddii Windows soo bandhigo <b>Windows protected your PC</b>, riix <b>More info</b> kadib <b>Run anyway</b>. Tani waxay u muuqataa sababtoo ah DailyFlow waa cusub yahay oo weli laguma saxiixin shahaado lacag leh.',w3:'Dooro meesha lagu rakibayo oo riix <b>Install</b>. DailyFlow wuxuu ka soo muuqanayaa desktop-ka iyo Start menu-ga.',w4:'Ku gal isla akoonka taleefankaaga, xogtaaduna way is-waafajinaysaa. Ogeysiisyada salaadda iyo xusuusinta way imanayaan inta DailyFlow ku jiro tray-ga.',mac:'Mac:',mac2:'Markii ugu horreysay, app-ka midig-riix oo dooro Open.',lin:'Linux:',web:'Ama ku fur ahmedmaajo25.github.io/DailyFLow Chrome ama Edge oo riix Install.',
 shh:'La wadaag asxaabta',shs:'U dir DailyFlow qoyskaaga iyo asxaabtaada. Waa bilaash.',copy:'Koobi link-ga',more:'Kale',priv:'Khaasiyadda & la xiriir'}};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 let L=localStorage.getItem('dailyflow:lang')==='so'?'so':'en';
@@ -189,7 +194,7 @@ function msg(){return L==='so'?'DailyFlow: salaadda, caadooyinka, hawlaha iyo la
 function setL(l){L=l;document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>{const v=l==='so'?T.so[e.dataset.t]:EN[e.dataset.t];if(v!=null)e.innerHTML=v});document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));feat();document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(msg()+URL_);try{localStorage.setItem('dailyflow:lang',l)}catch(e){}ver()}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p))});
-const ua=navigator.userAgent;if(/iPhone|iPad|iPod/.test(ua))document.querySelector('[data-p=ios]').click();else if(!/Android/.test(ua)&&matchMedia('(min-width:900px)').matches)document.querySelector('[data-p=pc]').click();
+const ua=navigator.userAgent;if(/Windows/.test(ua)){const w=document.getElementById('win'),a=document.getElementById('apk');w.classList.add('gold');a.classList.remove('gold');a.parentNode.insertBefore(w,a)}if(/iPhone|iPad|iPod/.test(ua))document.querySelector('[data-p=ios]').click();else if(!/Android/.test(ua)&&matchMedia('(min-width:900px)').matches)document.querySelector('[data-p=pc]').click();
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2000)}
 document.getElementById('copy').onclick=()=>navigator.clipboard.writeText(URL_).then(()=>toast(L==='so'?'Link-ga waa la koobiyeeyey':'Link copied'));
 if(navigator.share){const n=document.getElementById('nshare');n.hidden=false;n.onclick=()=>navigator.share({title:'DailyFlow',text:msg(),url:URL_}).catch(()=>{})}
