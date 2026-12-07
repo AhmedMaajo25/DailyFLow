@@ -35,6 +35,7 @@ public class DailyFlowWidget extends AppWidgetProvider {
         String time = "Tap to set up your day";
         String list = "";
         String level = "";
+        long stepGoal = 0;
         int done = 0;
         int total = 0;
         try {
@@ -71,12 +72,18 @@ public class DailyFlowWidget extends AppWidgetProvider {
                 }
                 list = sb.toString();
                 level = o.optString("level", "");
+                stepGoal = o.optLong("stepGoal", 0);
             }
         } catch (Exception e) {
             // keep defaults
         }
         v.setTextViewText(R.id.w_prayer, prayer);
         v.setTextViewText(R.id.w_time, time);
+        long steps = -1;
+        try { steps = HealthSteps.todaySteps(context); } catch (Exception e) { }
+        v.setTextViewText(R.id.w_steps, steps >= 0
+            ? "Steps today  " + String.format(Locale.US, "%,d", steps) + (stepGoal > 0 ? " / " + String.format(Locale.US, "%,d", stepGoal) : "")
+            : "Steps today  open the app to start");
         v.setTextViewText(R.id.w_habits, "Today's habits  " + done + "/" + total);
         v.setTextViewText(R.id.w_list, list);
         v.setTextViewText(R.id.w_level, level);
