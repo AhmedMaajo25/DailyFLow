@@ -29,6 +29,14 @@ jobs:
       - name: Keystore
         if: env.HAS_KEY == 'true'
         run: echo "${{ secrets.DF_KEYSTORE_B64 }}" | tr -cd "A-Za-z0-9+/=" | base64 -d > "$RUNNER_TEMP/df.jks" && echo "DF_KEYSTORE=$RUNNER_TEMP/df.jks" >> "$GITHUB_ENV"
+      - name: Check signing secrets
+        if: env.HAS_KEY == 'true'
+        env:
+          SP: ${{ secrets.DF_STORE_PASSWORD }}
+          KA: ${{ secrets.DF_KEY_ALIAS }}
+        run: |
+          clean() { printf '%s' "$1" | sed -E 's/^[^:]*:[[:space:]]*//' | tr -d '[:space:]'; }
+          if keytool -list -keystore "$DF_KEYSTORE" -storepass "$(clean "$SP")" -alias "$(clean "$KA")" >/dev/null 2>&1; then echo "Store password and alias OK"; else echo "::error::DF_STORE_PASSWORD or DF_KEY_ALIAS does not match the keystore"; exit 1; fi
       - name: Build signed release APK
         if: env.HAS_KEY == 'true'
         env:

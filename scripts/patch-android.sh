@@ -45,6 +45,7 @@ GRADLE
 # Version and release signing (values come from the CI environment)
 grep -q "DF_KEYSTORE" "$G" || cat >> "$G" <<'GRADLE'
 
+def dfEnv = { n -> def v = System.getenv(n); v == null ? null : v.replaceAll(/^[^:]*:\s*/, '').trim() }
 android {
     defaultConfig {
         versionCode Integer.parseInt(System.getenv("DF_VERSION_CODE") ?: "1")
@@ -54,9 +55,9 @@ android {
         release {
             if (System.getenv("DF_KEYSTORE")) {
                 storeFile file(System.getenv("DF_KEYSTORE"))
-                storePassword System.getenv("DF_STORE_PASSWORD")
-                keyAlias System.getenv("DF_KEY_ALIAS")
-                keyPassword System.getenv("DF_KEY_PASSWORD")
+                storePassword dfEnv("DF_STORE_PASSWORD")
+                keyAlias dfEnv("DF_KEY_ALIAS")
+                keyPassword dfEnv("DF_KEY_PASSWORD")
             }
         }
     }
