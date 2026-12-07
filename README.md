@@ -7,6 +7,7 @@ The whole app is `www/index.html`. It runs as a web page and, inside this Androi
 - **Prayer notifications**: `@capacitor/local-notifications` schedules the five daily prayers for the next 7 days, each with an ayah or hadith. They refresh every time the app opens.
 - **SMS reading**: `native/SmsReaderPlugin.java` reads the SMS inbox on the phone so mobile-money messages (EVC Plus, Zaad, Sahal, eDahab, M-Pesa, banks) become income and expenses. Messages never leave the phone.
 - **Home screen widget**: `native/DailyFlowWidget.java` shows the next prayer and today's habits. The app sends fresh data through `native/WidgetBridgePlugin.java` every time something changes.
+- **Step counter**: `native/StepCounterPlugin.java` reads the phone's step sensor (asks for Physical activity permission). Steps sync each time the app opens.
 - **Share**: `@capacitor/share` shares the Year in Review summary.
 
 ## Build
