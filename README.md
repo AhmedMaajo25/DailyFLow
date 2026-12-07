@@ -30,3 +30,8 @@ The APK is at `android/app/build/outputs/apk/debug/app-debug.apk`.
 Download `DailyFlow.apk` from the latest release, open it, and allow "Install unknown apps" when Android asks. On first open, allow notifications and SMS access.
 
 Note: apps that read SMS are not allowed on Google Play unless they are the default SMS app, so this APK is for installing directly.
+
+## Releases
+- Every push to `main` builds `DailyFlow.apk` (sideload, with SMS reading) and publishes it as release `build-N`.
+- When the signing secrets `DF_KEYSTORE_B64`, `DF_STORE_PASSWORD`, `DF_KEY_PASSWORD` and `DF_KEY_ALIAS` are set (Settings → Secrets and variables → Actions), the APK is signed with the release key and a Google Play bundle `DailyFlow-play.aab` (no SMS reading) is built as a workflow artifact.
+- `www/` is deployed to GitHub Pages, including `privacy.html`.

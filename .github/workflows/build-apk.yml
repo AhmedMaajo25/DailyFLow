@@ -5,8 +5,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+env:
+  DF_VERSION_CODE: ${{ github.run_number }}
+  DF_VERSION_NAME: 1.${{ github.run_number }}
+  HAS_KEY: ${{ secrets.DF_KEYSTORE_B64 != '' }}
 jobs:
-  build:
+  # Sideload APK (keeps SMS reading). Signed with the release key when the secrets exist.
+  apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,8 +26,19 @@ jobs:
       - run: npx cap add android
       - run: bash scripts/patch-android.sh
       - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
-      - run: cp android/app/build/outputs/apk/debug/app-debug.apk DailyFlow.apk
+      - name: Keystore
+        if: env.HAS_KEY == 'true'
+        run: echo "${{ secrets.DF_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/df.jks" && echo "DF_KEYSTORE=$RUNNER_TEMP/df.jks" >> "$GITHUB_ENV"
+      - name: Build signed release APK
+        if: env.HAS_KEY == 'true'
+        env:
+          DF_STORE_PASSWORD: ${{ secrets.DF_STORE_PASSWORD }}
+          DF_KEY_PASSWORD: ${{ secrets.DF_KEY_PASSWORD }}
+          DF_KEY_ALIAS: ${{ secrets.DF_KEY_ALIAS }}
+        run: cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon && cp app/build/outputs/apk/release/app-release.apk ../DailyFlow.apk
+      - name: Build debug APK (no signing key yet)
+        if: env.HAS_KEY != 'true'
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon && cp app/build/outputs/apk/debug/app-debug.apk ../DailyFlow.apk
       - uses: actions/upload-artifact@v4
         with:
           name: DailyFlow-apk
@@ -32,3 +48,35 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: DailyFlow build ${{ github.run_number }}
           files: DailyFlow.apk
+
+  # Google Play bundle: no SMS reading, signed with the upload key.
+  play:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check signing key
+        run: if [ "$HAS_KEY" != "true" ]; then echo "::notice::Add the DF_* signing secrets to build the Play bundle"; fi
+      - uses: actions/setup-node@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          distribution: temurin
+          java-version: 21
+      - if: env.HAS_KEY == 'true'
+        run: npm install && npx cap add android && PLAY_BUILD=1 bash scripts/patch-android.sh && npx cap sync android
+      - if: env.HAS_KEY == 'true'
+        run: echo "${{ secrets.DF_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/df.jks" && echo "DF_KEYSTORE=$RUNNER_TEMP/df.jks" >> "$GITHUB_ENV"
+      - if: env.HAS_KEY == 'true'
+        env:
+          DF_STORE_PASSWORD: ${{ secrets.DF_STORE_PASSWORD }}
+          DF_KEY_PASSWORD: ${{ secrets.DF_KEY_PASSWORD }}
+          DF_KEY_ALIAS: ${{ secrets.DF_KEY_ALIAS }}
+        run: cd android && chmod +x gradlew && ./gradlew bundleRelease --no-daemon && cp app/build/outputs/bundle/release/app-release.aab ../DailyFlow-play.aab
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          name: DailyFlow-play-aab
+          path: DailyFlow-play.aab

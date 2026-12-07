@@ -16,12 +16,16 @@ else
   cp native/SmsReaderPlugin.java "$PKG/SmsReaderPlugin.java"
   PERMS="READ_SMS $PERMS"
 fi
-cp native/WidgetBridgePlugin.java native/DailyFlowWidget.java native/StepCounterPlugin.java native/HealthSteps.kt "$PKG/"
-for d in layout xml drawable; do mkdir -p "$APP/res/$d"; cp native/res/$d/* "$APP/res/$d/"; done
+cp native/WidgetBridgePlugin.java native/DailyFlowWidget.java native/StepCounterPlugin.java native/HealthSteps.kt native/BiometricPlugin.java "$PKG/"
+for d in layout xml drawable mipmap-anydpi-v26 values; do mkdir -p "$APP/res/$d"; cp native/res/$d/* "$APP/res/$d/"; done
 M="$APP/AndroidManifest.xml"
 for P in $PERMS; do
   grep -q "android.permission.$P\"" "$M" || sed -i "0,/<application/s##<uses-permission android:name=\"android.permission.$P\" />\n    <application#" "$M"
 done
+# Google sign-in returns to the app through com.dailyflow.app://auth
+if ! grep -q 'android:scheme="com.dailyflow.app"' "$M"; then
+  awk 'BEGIN{d=0} /<\/intent-filter>/ && d==0 {print; print "            <intent-filter>\n                <action android:name=\"android.intent.action.VIEW\" />\n                <category android:name=\"android.intent.category.DEFAULT\" />\n                <category android:name=\"android.intent.category.BROWSABLE\" />\n                <data android:scheme=\"com.dailyflow.app\" android:host=\"auth\" />\n            </intent-filter>"; d=1; next}1' "$M" > "$M.tmp" && mv "$M.tmp" "$M"
+fi
 # Health Connect: let the app find it, and show why we ask for steps
 grep -q "com.google.android.apps.healthdata" "$M" || sed -i "0,/<application/s##<queries><package android:name=\"com.google.android.apps.healthdata\" /></queries>\n    <application#" "$M"
 if ! grep -q "HealthRationaleActivity" "$M"; then
@@ -35,6 +39,33 @@ dependencies {
     implementation "androidx.health.connect:connect-client:1.1.0"
     implementation "androidx.work:work-runtime:2.12.0"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
+    implementation "androidx.biometric:biometric:1.1.0"
+}
+GRADLE
+# Version and release signing (values come from the CI environment)
+grep -q "DF_KEYSTORE" "$G" || cat >> "$G" <<'GRADLE'
+
+android {
+    defaultConfig {
+        versionCode Integer.parseInt(System.getenv("DF_VERSION_CODE") ?: "1")
+        versionName System.getenv("DF_VERSION_NAME") ?: "1.0"
+    }
+    signingConfigs {
+        release {
+            if (System.getenv("DF_KEYSTORE")) {
+                storeFile file(System.getenv("DF_KEYSTORE"))
+                storePassword System.getenv("DF_STORE_PASSWORD")
+                keyAlias System.getenv("DF_KEY_ALIAS")
+                keyPassword System.getenv("DF_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv("DF_KEYSTORE")) signingConfig signingConfigs.release
+        }
+    }
 }
 GRADLE
 if ! grep -q "DailyFlowWidget" "$M"; then

@@ -15,6 +15,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(SmsReaderPlugin.class);
         registerPlugin(WidgetBridgePlugin.class);
         registerPlugin(StepCounterPlugin.class);
+        registerPlugin(BiometricPlugin.class);
         super.onCreate(savedInstanceState);
         hcLauncher = registerForActivityResult(HealthSteps.contract(), granted -> {
             Consumer<Set<String>> cb = hcCallback;
