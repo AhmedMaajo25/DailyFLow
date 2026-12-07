@@ -28,7 +28,7 @@ jobs:
       - run: npx cap sync android
       - name: Keystore
         if: env.HAS_KEY == 'true'
-        run: echo "${{ secrets.DF_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/df.jks" && echo "DF_KEYSTORE=$RUNNER_TEMP/df.jks" >> "$GITHUB_ENV"
+        run: echo "${{ secrets.DF_KEYSTORE_B64 }}" | tr -cd "A-Za-z0-9+/=" | base64 -d > "$RUNNER_TEMP/df.jks" && echo "DF_KEYSTORE=$RUNNER_TEMP/df.jks" >> "$GITHUB_ENV"
       - name: Build signed release APK
         if: env.HAS_KEY == 'true'
         env:
@@ -68,7 +68,7 @@ jobs:
       - if: env.HAS_KEY == 'true'
         run: npm install && npx cap add android && PLAY_BUILD=1 bash scripts/patch-android.sh && npx cap sync android
       - if: env.HAS_KEY == 'true'
-        run: echo "${{ secrets.DF_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/df.jks" && echo "DF_KEYSTORE=$RUNNER_TEMP/df.jks" >> "$GITHUB_ENV"
+        run: echo "${{ secrets.DF_KEYSTORE_B64 }}" | tr -cd "A-Za-z0-9+/=" | base64 -d > "$RUNNER_TEMP/df.jks" && echo "DF_KEYSTORE=$RUNNER_TEMP/df.jks" >> "$GITHUB_ENV"
       - if: env.HAS_KEY == 'true'
         env:
           DF_STORE_PASSWORD: ${{ secrets.DF_STORE_PASSWORD }}
